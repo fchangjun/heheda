@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>五一快乐</title>
+    <meta
+      name="description"
+      content="献给每一位认真生活、努力前行的人，祝大家五一劳动节快乐。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff7e9;
+        --ink: #2f211a;
+        --red: #db3a2d;
+        --deep-red: #941b0f;
+        --gold: #f4b53f;
+        --gold-soft: rgba(244, 181, 63, 0.25);
+        --cream: rgba(255, 249, 238, 0.75);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Noto Serif SC", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 30%),
+          linear-gradient(180deg, #ffd48b 0%, #fff2d8 46%, #fffaf1 100%);
+      }
+
+      .poster {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 48px 20px;
+        isolation: isolate;
+      }
+
+      .poster::before,
+      .poster::after {
+        content: "";
+        position: absolute;
+        inset: auto;
+        width: 42vmax;
+        height: 42vmax;
+        border-radius: 50%;
+        filter: blur(18px);
+        opacity: 0.28;
+        z-index: -2;
+      }
+
+      .poster::before {
+        top: -12vmax;
+        left: -12vmax;
+        background: radial-gradient(circle, rgba(219, 58, 45, 0.95), transparent 70%);
+      }
+
+      .poster::after {
+        right: -14vmax;
+        bottom: -14vmax;
+        background: radial-gradient(circle, rgba(244, 181, 63, 0.85), transparent 72%);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.14;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(84, 48, 13, 0.08) 1px, transparent 1px);
+        background-size: 12px 12px;
+        mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+      }
+
+      .badge {
+        position: absolute;
+        top: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        border: 1px solid rgba(148, 27, 15, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 248, 236, 0.8);
+        backdrop-filter: blur(8px);
+        letter-spacing: 0.2em;
+        font-size: 0.84rem;
+        text-transform: uppercase;
+      }
+
+      .card {
+        position: relative;
+        width: min(100%, 980px);
+        padding: 72px 28px 40px;
+        border-radius: 36px;
+        background:
+          linear-gradient(135deg, rgba(255, 252, 245, 0.96), rgba(255, 240, 214, 0.9)),
+          var(--cream);
+        box-shadow:
+          0 28px 60px rgba(124, 49, 12, 0.14),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 28px;
+        border: 1px solid rgba(148, 27, 15, 0.14);
+        pointer-events: none;
+      }
+
+      .banner {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 8px 22px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--deep-red), var(--red));
+        color: #fff6eb;
+        letter-spacing: 0.18em;
+        font-size: 0.82rem;
+        box-shadow: 0 12px 26px rgba(148, 27, 15, 0.25);
+      }
+
+      .hero {
+        display: grid;
+        gap: 28px;
+        align-items: center;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .title-group {
+        display: grid;
+        gap: 12px;
+      }
+
+      .eyebrow {
+        font-size: 0.9rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(47, 33, 26, 0.72);
+      }
+
+      h1 {
+        margin: 0;
+        line-height: 0.95;
+        font-size: clamp(4rem, 12vw, 8.6rem);
+        font-weight: 900;
+        color: var(--deep-red);
+        text-shadow: 0 8px 18px rgba(219, 58, 45, 0.16);
+      }
+
+      h1 span {
+        display: inline-block;
+        color: var(--gold);
+        transform: translateY(-8px) rotate(-4deg);
+      }
+
+      .brush {
+        margin: 0;
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        color: #7d210f;
+      }
+
+      .lead {
+        margin: 0;
+        max-width: 34rem;
+        font-size: 1.08rem;
+        line-height: 1.9;
+        color: rgba(47, 33, 26, 0.82);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .pill {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(148, 27, 15, 0.08);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+
+      .scene {
+        position: relative;
+        min-height: 380px;
+        display: grid;
+        place-items: center;
+      }
+
+      .seal {
+        position: absolute;
+        top: 12px;
+        right: 6px;
+        width: 96px;
+        height: 96px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 3px solid rgba(148, 27, 15, 0.8);
+        color: var(--deep-red);
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        background: rgba(255, 244, 229, 0.6);
+        transform: rotate(12deg);
+      }
+
+      .sun {
+        width: min(74vw, 320px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, rgba(255, 247, 222, 0.98) 0 35%, rgba(255, 225, 143, 0.96) 36% 62%, rgba(244, 181, 63, 0.22) 63% 100%);
+        box-shadow:
+          0 0 0 20px rgba(244, 181, 63, 0.09),
+          0 0 0 46px rgba(244, 181, 63, 0.05);
+        position: relative;
+      }
+
+      .sun::before,
+      .sun::after {
+        content: "";
+        position: absolute;
+        inset: -18px;
+        border-radius: 50%;
+        border: 1px dashed rgba(148, 27, 15, 0.18);
+      }
+
+      .sun::after {
+        inset: -42px;
+        animation: spin 18s linear infinite;
+      }
+
+      .workers {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: clamp(3.4rem, 9vw, 5.8rem);
+        font-weight: 900;
+        color: var(--deep-red);
+      }
+
+      .workers span {
+        display: inline-block;
+        padding: 18px 28px;
+        border-radius: 28px;
+        background: rgba(255, 250, 241, 0.7);
+        box-shadow: 0 18px 40px rgba(124, 49, 12, 0.13);
+      }
+
+      .ribbon {
+        position: absolute;
+        width: 180px;
+        height: 16px;
+        background: linear-gradient(90deg, transparent, rgba(219, 58, 45, 0.9), transparent);
+        filter: blur(0.4px);
+        opacity: 0.75;
+      }
+
+      .ribbon.left {
+        left: -20px;
+        top: 80px;
+        transform: rotate(-18deg);
+      }
+
+      .ribbon.right {
+        right: -20px;
+        bottom: 92px;
+        transform: rotate(24deg);
+      }
+
+      .footer-note {
+        margin-top: 24px;
+        text-align: center;
+        font-size: 0.96rem;
+        color: rgba(47, 33, 26, 0.72);
+      }
+
+      .confetti {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .confetti span {
+        position: absolute;
+        width: 10px;
+        height: 20px;
+        border-radius: 999px;
+        animation: fall linear infinite;
+      }
+
+      .confetti span:nth-child(odd) {
+        background: linear-gradient(180deg, #f9cf63, #e68d2f);
+      }
+
+      .confetti span:nth-child(even) {
+        background: linear-gradient(180deg, #ef624f, #b91b0d);
+      }
+
+      .confetti span:nth-child(1) { left: 6%; animation-duration: 7.8s; animation-delay: -1s; }
+      .confetti span:nth-child(2) { left: 13%; animation-duration: 8.6s; animation-delay: -3s; }
+      .confetti span:nth-child(3) { left: 22%; animation-duration: 9.2s; animation-delay: -2s; }
+      .confetti span:nth-child(4) { left: 31%; animation-duration: 6.9s; animation-delay: -4s; }
+      .confetti span:nth-child(5) { left: 44%; animation-duration: 8.1s; animation-delay: -5s; }
+      .confetti span:nth-child(6) { left: 56%; animation-duration: 7.3s; animation-delay: -2.5s; }
+      .confetti span:nth-child(7) { left: 66%; animation-duration: 8.8s; animation-delay: -3.5s; }
+      .confetti span:nth-child(8) { left: 77%; animation-duration: 7.1s; animation-delay: -1.8s; }
+      .confetti span:nth-child(9) { left: 86%; animation-duration: 9.4s; animation-delay: -4.6s; }
+      .confetti span:nth-child(10) { left: 93%; animation-duration: 8s; animation-delay: -2.2s; }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 0;
+        }
+
+        10% {
+          opacity: 1;
+        }
+
+        to {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0.15;
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .card {
+          padding-top: 86px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .scene {
+          min-height: 280px;
+        }
+
+        .seal {
+          top: -4px;
+          right: 50%;
+          transform: translateX(50%) rotate(10deg);
+        }
+
+        .lead {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .badge {
+          width: calc(100% - 32px);
+          text-align: center;
+          font-size: 0.72rem;
+          letter-spacing: 0.14em;
+        }
+
+        .card {
+          border-radius: 28px;
+          padding: 78px 18px 28px;
+        }
+
+        .workers span {
+          padding: 14px 18px;
+          border-radius: 22px;
+        }
+
+        .pill-row {
+          gap: 10px;
+        }
+
+        .pill {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="poster">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="confetti" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="badge">Happy International Workers' Day</div>
+
+      <section class="card">
+        <div class="banner">向每一位劳动者致敬</div>
+        <div class="hero">
+          <div class="title-group">
+            <p class="eyebrow">MAY DAY 2026</p>
+            <h1>五<span>一</span>快乐</h1>
+            <p class="brush">把热爱写进日常，把努力过成光。</p>
+            <p class="lead">
+              愿大家在这个节日里放慢脚步，收获轻松、欢聚与好心情。
+              愿每一份认真付出，都被看见；愿每一次全力以赴，都有回响。
+            </p>
+            <div class="pill-row">
+              <div class="pill">愿假期轻松自在</div>
+              <div class="pill">愿生活闪闪发光</div>
+              <div class="pill">愿努力终有收获</div>
+            </div>
+          </div>
+
+          <div class="scene" aria-hidden="true">
+            <div class="seal">51</div>
+            <div class="ribbon left"></div>
+            <div class="ribbon right"></div>
+            <div class="sun"></div>
+            <div class="workers"><span>劳动最光荣</span></div>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          祝大家五一劳动节快乐，平安顺遂，所愿皆成。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
